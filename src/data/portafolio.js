@@ -45,6 +45,14 @@ export const cursosRealizados = [
     fotos: [],
   },
   {
+    titulo: 'IA Aplicada al Adulto Mayor · 1.ª versión',
+    fecha: '18 de julio de 2026',
+    lugar: '',
+    modalidad: 'Primera edición',
+    descripcion: 'Primera edición del curso de inteligencia artificial para adultos mayores, que dio origen a la segunda versión de octubre y a los Niveles 1 y 2.',
+    fotos: [],
+  },
+  {
     titulo: 'Docente 5.0: IA para docentes y educadores',
     fecha: '',
     lugar: '',
