@@ -53,19 +53,19 @@ export const cursosRealizados = [
     fotos: [],
   },
   {
-    titulo: 'Docente 5.0: IA para docentes y educadores',
-    fecha: '',
-    lugar: '',
-    modalidad: '20 horas',
-    descripcion: 'Evaluaciones, planificación didáctica, recursos multimedia y asistentes virtuales de aprendizaje con IA.',
-    fotos: [],
-  },
-  {
-    titulo: 'Programas de analítica e IA · CBHE',
+    titulo: 'Python para análisis de datos · CBHE',
     fecha: '',
     lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
     modalidad: 'In company',
-    descripcion: 'Python para analistas de datos del sector, analítica para mandos medios y adopción de IA para la alta gerencia.',
+    descripcion: 'Python para analistas de datos del sector de hidrocarburos y energía: procesar, analizar y visualizar datos operativos reales.',
+    fotos: [],
+  },
+  {
+    titulo: 'IA para mandos medios · CBHE',
+    fecha: '',
+    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
+    modalidad: 'In company',
+    descripcion: 'Inteligencia artificial aplicada a la gestión y la toma de decisiones de los mandos medios del sector.',
     fotos: [],
   },
 ];
@@ -112,6 +112,7 @@ export const articulos = [
     resumen: 'La regulación casi siempre llega después del primer gran problema. Bolivia tiene la oportunidad de hacer las cosas al revés: aprender de lo que hoy ocurre en Estados Unidos y en Europa, y anticiparse.',
     medios: [
       { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/11/21/78240-cuando-la-ia-se-equivoca-quien-paga-la-cuenta' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/cuando-la-ia-se-equivoca-quien-paga-la-cuenta/' },
     ],
   },
   {
@@ -122,6 +123,7 @@ export const articulos = [
     medios: [
       { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/07/26/59794-la-inteligencia-artificial-como-aliada-financiera-estrategia-y-resultado-de-un-reclamo-exitoso' },
       { nombre: 'eju.tv', url: 'https://eju.tv/2026/07/como-la-inteligencia-artificial-ayudo-a-ganar-un-reclamo-financiero/' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/la-inteligencia-artificial-como-aliada-financiera-una-experiencia-con-la-banca-y-un-reclamo-exitoso/' },
     ],
   },
   {
@@ -140,6 +142,7 @@ export const articulos = [
     resumen: 'El ser humano no aprende simplemente acumulando datos ni navegando de forma pasiva por internet.',
     medios: [
       { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/06/28/55411-la-ilusion-del-aprendizaje-de-piaget-a-la-ia' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/la-ilusion-del-aprendizaje-de-piaget-a-la-ia/' },
     ],
   },
   {
@@ -151,6 +154,7 @@ export const articulos = [
     medios: [
       { nombre: 'eju.tv', url: 'https://eju.tv/2026/06/la-evolucion-de-los-paradigmas-educativos-como-aprende-el-ser-humano/' },
       { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/06/14/52879-bolivia-tiene-que-avanzar-para-reducir-el-abismo-digital', tituloMedio: 'Bolivia tiene que avanzar para reducir el abismo digital' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/la-evolucion-de-los-paradigmas-educativos-como-aprende-el-ser-humano/' },
     ],
   },
   {
@@ -161,6 +165,7 @@ export const articulos = [
     medios: [
       { nombre: 'eju.tv', url: 'https://eju.tv/2026/05/urgente-politicas-educativas-para-el-buen-uso-de-la-ia-una-propuesta/' },
       { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/05/30/50563-los-retos-de-la-ia-en-la-educacion-boliviana', tituloMedio: 'Los retos de la IA en la educación boliviana' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/urgente-politicas-educativas-para-el-buen-uso-de-la-ia-una-propuesta/' },
     ],
   },
 ];
