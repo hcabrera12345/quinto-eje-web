@@ -1,0 +1,164 @@
+// Portafolio de Quinto Eje: cursos realizados, fotos y artículos publicados.
+// Para sumar algo nuevo, se agrega un elemento a la lista que corresponda (lo más reciente arriba).
+// Fuentes: Cerebro\Quinto\00-Resumen.md (cursos y fechas) y las páginas de autor de cada medio (artículos).
+
+// ── Cursos ────────────────────────────────────────────────────────────────
+// fecha: texto libre para mostrar ('' si no se publica). fotos: claves de la lista `fotos`.
+export const cursosProximos = [
+  {
+    titulo: 'IA Aplicada al Adulto Mayor · Niveles 1 y 2',
+    fecha: 'Sábado 5 de diciembre de 2026',
+    lugar: 'CIFTT – UAGRM, Santa Cruz',
+    modalidad: 'Presencial',
+  },
+  {
+    titulo: 'IA para Jóvenes de 12 a 15 años',
+    fecha: 'Sábado 12 de diciembre de 2026',
+    lugar: 'CIFTT – UAGRM, Santa Cruz',
+    modalidad: 'Presencial',
+  },
+];
+
+export const cursosRealizados = [
+  {
+    titulo: 'IA para Jóvenes de 12 a 15 años',
+    fecha: '13 y 14 de noviembre de 2026',
+    lugar: 'CIFTT – UAGRM, Santa Cruz',
+    modalidad: 'Presencial',
+    descripcion: 'Cómo funciona realmente la inteligencia artificial, cómo usarla para estudiar y para crear, y cómo darse cuenta cuando la respuesta está equivocada. 6 horas, certificado del CIFTT – UAGRM.',
+    fotos: [],
+  },
+  {
+    titulo: 'IA Aplicada al Adulto Mayor · 2.ª versión',
+    fecha: '31 de octubre de 2026',
+    lugar: 'CIFTT – UAGRM, Santa Cruz',
+    modalidad: 'Presencial',
+    descripcion: 'Inteligencia artificial en el celular para la vida diaria, con acompañamiento uno a uno. Jornada de 4 horas con certificado del CIFTT – UAGRM.',
+    fotos: ['adulto-mayor-clase', 'adulto-mayor-certificados'],
+  },
+  {
+    titulo: 'Webinar «Auditar la IA en Bolivia»',
+    fecha: '30 de septiembre de 2026',
+    lugar: 'Virtual',
+    modalidad: 'Webinar',
+    descripcion: 'Webinar gratuito: qué dice el proyecto de ley de IA (PL 178/2024-2025), cómo se audita la IA y una autoevaluación de 12 preguntas. Certificado del CIFTT – UAGRM.',
+    fotos: [],
+  },
+  {
+    titulo: 'Docente 5.0: IA para docentes y educadores',
+    fecha: '',
+    lugar: '',
+    modalidad: '20 horas',
+    descripcion: 'Evaluaciones, planificación didáctica, recursos multimedia y asistentes virtuales de aprendizaje con IA.',
+    fotos: [],
+  },
+  {
+    titulo: 'Programas de analítica e IA · CBHE',
+    fecha: '',
+    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
+    modalidad: 'In company',
+    descripcion: 'Python para analistas de datos del sector, analítica para mandos medios y adopción de IA para la alta gerencia.',
+    fotos: [],
+  },
+];
+
+// ── Fotos ─────────────────────────────────────────────────────────────────
+// Cada foto tiene dos tamaños: el original optimizado y una versión de 800 px para las miniaturas.
+export const fotos = [
+  {
+    id: 'adulto-mayor-certificados',
+    src: '/img/cursos/adulto-mayor-certificados.webp',
+    mini: '/img/cursos/adulto-mayor-certificados-800.webp',
+    alt: 'Participantes del curso IA Aplicada al Adulto Mayor con sus certificados',
+    curso: 'IA Aplicada al Adulto Mayor',
+    ancho: 1600, alto: 900,
+  },
+  {
+    id: 'adulto-mayor-clase',
+    src: '/img/cursos/adulto-mayor-clase.webp',
+    mini: '/img/cursos/adulto-mayor-clase-800.webp',
+    alt: 'Clase del curso IA Aplicada al Adulto Mayor en el CIFTT – UAGRM',
+    curso: 'IA Aplicada al Adulto Mayor',
+    ancho: 1200, alto: 630,
+  },
+];
+
+// ── Artículos ─────────────────────────────────────────────────────────────
+// Un artículo por tema; `medios` lista dónde salió (algunos con otro título).
+// resumen: la entrada del propio artículo, tal como la publicó el medio.
+export const articulos = [
+  {
+    titulo: 'La universidad de 2030 ya debería estar abriendo sus puertas',
+    fecha: '2026-11-28',
+    tema: 'Educación',
+    resumen: 'Esa universidad no es ciencia ficción. La pregunta es si las universidades bolivianas decidirán construirla ahora o si dentro de cinco años lamentaremos haber formado una generación para un mundo que ya no existe.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/11/28/79239-la-universidad-de-2030-ya-deberia-estar-abriendo-sus-puertas' },
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/11/la-universidad-de-2030-ya-deberia-estar-abriendo-sus-puertas/' },
+    ],
+  },
+  {
+    titulo: 'Cuando la IA se equivoca, ¿quién paga la cuenta?',
+    fecha: '2026-11-21',
+    tema: 'Regulación',
+    resumen: 'La regulación casi siempre llega después del primer gran problema. Bolivia tiene la oportunidad de hacer las cosas al revés: aprender de lo que hoy ocurre en Estados Unidos y en Europa, y anticiparse.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/11/21/78240-cuando-la-ia-se-equivoca-quien-paga-la-cuenta' },
+    ],
+  },
+  {
+    titulo: 'La inteligencia artificial como aliada financiera',
+    fecha: '2026-07-26',
+    tema: 'Finanzas',
+    resumen: 'La IA no viene a reemplazar al ser humano ni a suplir nuestro criterio, sino a potenciarnos, acortar las brechas de conocimiento y darnos la fuerza necesaria para proteger nuestro bienestar.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/07/26/59794-la-inteligencia-artificial-como-aliada-financiera-estrategia-y-resultado-de-un-reclamo-exitoso' },
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/07/como-la-inteligencia-artificial-ayudo-a-ganar-un-reclamo-financiero/' },
+    ],
+  },
+  {
+    titulo: 'Envejecer con dignidad: el inesperado aliado social de la inteligencia artificial',
+    fecha: '2026-07-12',
+    tema: 'Sociedad',
+    resumen: 'Las herramientas de IA ya no pertenecen solo a los jóvenes nativos digitales; pertenecen a quienes tienen la sabiduría de toda una vida para saber exactamente qué preguntar.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/07/12/57673-envejecer-con-dignidad-el-inesperado-aliado-social-de-la-inteligencia-artificial' },
+    ],
+  },
+  {
+    titulo: 'La ilusión del aprendizaje: de Piaget a la IA',
+    fecha: '2026-06-28',
+    tema: 'Educación',
+    resumen: 'El ser humano no aprende simplemente acumulando datos ni navegando de forma pasiva por internet.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/06/28/55411-la-ilusion-del-aprendizaje-de-piaget-a-la-ia' },
+    ],
+  },
+  {
+    titulo: 'La evolución de los paradigmas educativos: ¿cómo aprende el ser humano?',
+    fecha: '2026-06-14',
+    tema: 'Educación',
+    coautor: 'Patricia Cadena',
+    resumen: 'La evolución de los paradigmas educativos ratifica que el ser humano aprende construyendo activamente el conocimiento y atribuyendo sentido mediante su interacción con el entorno.',
+    medios: [
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/06/la-evolucion-de-los-paradigmas-educativos-como-aprende-el-ser-humano/' },
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/06/14/52879-bolivia-tiene-que-avanzar-para-reducir-el-abismo-digital', tituloMedio: 'Bolivia tiene que avanzar para reducir el abismo digital' },
+    ],
+  },
+  {
+    titulo: '¡Urgente políticas educativas para el buen uso de la IA! Una propuesta',
+    fecha: '2026-05-30',
+    tema: 'Educación',
+    resumen: 'La pregunta ya no es si la IA llegará a las aulas bolivianas. Ya llegó. La pregunta urgente es si llegaremos a tiempo para decidir cómo se usa.',
+    medios: [
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/05/urgente-politicas-educativas-para-el-buen-uso-de-la-ia-una-propuesta/' },
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/05/30/50563-los-retos-de-la-ia-en-la-educacion-boliviana', tituloMedio: 'Los retos de la IA en la educación boliviana' },
+    ],
+  },
+];
+
+export const formatearFecha = (iso) => {
+  const [a, m, d] = iso.split('-').map(Number);
+  const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  return `${d} de ${meses[m - 1]} de ${a}`;
+};

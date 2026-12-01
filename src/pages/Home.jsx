@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from 'react';
 import { Calendar, Mail, Phone, MapPin, Send, X, Menu, ChevronRight, Code, Cpu, Brain, LineChart, Users, BookOpen, CheckCircle2, ArrowRight, MessageSquare, MousePointer2, Clock, Linkedin, Twitter, Facebook, Instagram, Github, Youtube, Image as ImageIcon } from 'lucide-react';
 import emailjs from '@emailjs/browser';
 import configData from '../data/config.json';
+import { articulos, fotos, formatearFecha } from '../data/portafolio.js';
 
 const QuintoEjeInnovative = () => {
   const [activeSection, setActiveSection] = useState('inicio');
@@ -615,8 +616,11 @@ const QuintoEjeInnovative = () => {
       {/* Capacitaciones */}
       <section id="capacitaciones" className="py-24 relative z-10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16">
-            <h2 className="font-display font-black text-5xl md:text-6xl mb-6 text-gradient-premium">Capacitaciones</h2>
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-16 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <h2 className="font-display font-black text-5xl md:text-6xl text-gradient-premium">Capacitaciones</h2>
+            <a href="/cursos/" className="w-fit inline-flex items-center gap-2 px-5 py-3 border border-neon/50 text-neon hover:bg-neon hover:text-obsidian rounded-xl font-display font-bold transition-all">
+              Cursos realizados y fotos <ArrowRight className="w-4 h-4" />
+            </a>
           </motion.div>
           <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[600px] gap-4">
              {capacitaciones.map((curso, idx) => (
@@ -724,6 +728,44 @@ const QuintoEjeInnovative = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* En las aulas y en los medios: una foto de curso y los 3 artículos más recientes */}
+      <section id="articulos" className="py-24 relative z-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+            <div>
+              <h2 className="font-display font-black text-5xl md:text-6xl mb-4 text-gradient-premium">En los medios</h2>
+              <p className="text-gray-400 text-lg font-display max-w-2xl">Columnas del Ing. Hernán Cabrera Pantoja sobre inteligencia artificial, educación y regulación en Bolivia.</p>
+            </div>
+            <a href="/articulos/" className="w-fit inline-flex items-center gap-2 px-5 py-3 border border-neon/50 text-neon hover:bg-neon hover:text-obsidian rounded-xl font-display font-bold transition-all">
+              Todos los artículos <ArrowRight className="w-4 h-4" />
+            </a>
+          </motion.div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {articulos.slice(0, 3).map((a, idx) => (
+              <motion.a key={a.titulo} href={a.medios[0].url} target="_blank" rel="noopener noreferrer"
+                initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: idx * 0.1 }}
+                className="glassmorphism rounded-3xl p-6 flex flex-col hover:border-neon/40 transition-colors group">
+                <span className="text-neon font-mono text-xs mb-3">{formatearFecha(a.fecha)} · {a.medios.map((m) => m.nombre).join(' · ')}</span>
+                <h3 className="font-display font-bold text-xl text-white leading-tight mb-3 group-hover:text-neon transition-colors">{a.titulo}</h3>
+                <p className="text-gray-400 font-display text-sm leading-relaxed flex-1">{a.resumen}</p>
+                <span className="mt-4 inline-flex items-center gap-2 text-neon font-display font-bold text-sm">Leer <ArrowRight size={16} /></span>
+              </motion.a>
+            ))}
+          </div>
+          {fotos[0] && (
+            <a href="/cursos/" className="mt-4 relative block overflow-hidden rounded-3xl border border-white/10 group aspect-[16/7] sm:aspect-[16/5]">
+              <img src={fotos[0].mini} alt={fotos[0].alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+              <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent"></div>
+              <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-center">
+                <span className="text-neon font-mono text-xs sm:text-sm tracking-[0.25em] uppercase mb-2">En las aulas</span>
+                <span className="font-display font-black text-2xl sm:text-4xl text-white max-w-md leading-tight">Cursos realizados y fotos</span>
+                <span className="mt-3 inline-flex items-center gap-2 text-neon font-display font-bold">Ver la galería <ArrowRight size={16} /></span>
+              </div>
+            </a>
+          )}
         </div>
       </section>
 

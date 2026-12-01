@@ -44,6 +44,16 @@ export default defineConfig({
   optimizeDeps: {
     include: ['lucide-react'],
   },
+  build: {
+    rollupOptions: {
+      // Varias páginas: cada una es un index.html real en dist/ (Hostinger no reescribe rutas)
+      input: {
+        main: path.resolve(__dirname, 'index.html'),
+        cursos: path.resolve(__dirname, 'cursos/index.html'),
+        articulos: path.resolve(__dirname, 'articulos/index.html'),
+      },
+    },
+  },
   server: {
     port: 3000,
     open: true
