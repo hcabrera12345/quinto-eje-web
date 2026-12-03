@@ -598,49 +598,40 @@ const QuintoEjeInnovative = () => {
               Cursos realizados y fotos <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
-          <div className="flex flex-col lg:flex-row w-full h-auto lg:h-[600px] gap-4">
-             {capacitaciones.map((curso, idx) => (
-                <motion.div 
-                  key={idx} 
-                  initial={{ opacity: 0, y: 30 }} 
-                  whileInView={{ opacity: 1, y: 0 }} 
-                  viewport={{ once: true }} 
-                  transition={{ delay: idx*0.1 }} 
-                  className="relative flex-1 lg:hover:flex-[2.5] hover:flex-none transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden rounded-3xl group border border-white/10 min-h-[300px]"
-                >
-                  {/* Background Image / Overlay */}
+          {/* Tarjetas fijas en cuadrícula: imagen arriba y el texto completo, sin cortes */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {capacitaciones.map((curso, idx) => (
+              <motion.article
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: (idx % 3) * 0.1 }}
+                className="group flex flex-col rounded-3xl overflow-hidden border border-white/10 bg-white/[0.03] hover:border-neon/40 hover:-translate-y-1 transition-all duration-500"
+              >
+                <div className="relative aspect-[16/10] overflow-hidden bg-midnight">
                   {curso.image && (
-                    <img src={formatImageUrl(curso.image)} alt={curso.title} className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 mix-blend-overlay" />
+                    <img src={formatImageUrl(curso.image)} alt={curso.title} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
-                  
-                  {/* Content Container */}
-                  <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-end">
-                    <div className="transform group-hover:-translate-y-4 transition-transform duration-700">
-                      
-                      <span className="px-3 py-1 bg-neon/10 border border-neon/30 text-neon rounded-full font-mono text-xs mb-4 inline-block shadow-[0_0_10px_rgba(0,242,254,0.2)]">
-                        {curso.level}
-                      </span>
-                      
-                      <h3 className="font-display font-black text-2xl md:text-3xl lg:text-4xl text-white mb-2 whitespace-normal break-words leading-tight">
-                        {curso.title}
-                      </h3>
-                      
-                      {/* Detailed info visible on hover */}
-                      <div className="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 transition-all duration-700 ease-in-out overflow-hidden mt-4 lg:w-[400px]">
-                        <div className="flex gap-4 mb-4 text-sm font-mono text-neon">
-                          <span className="flex items-center gap-1"><Calendar size={14}/> {curso.date}</span>
-                          <span className="flex items-center gap-1"><Clock size={14}/> {curso.duration}</span>
-                        </div>
-                        <p className="text-gray-300 font-display text-sm md:text-base mb-4 leading-relaxed">
-                          {curso.description}
-                        </p>
-                        {/* El boton de mas informacion fue eliminado por solicitud */}
-                      </div>
-                    </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+                  <span className="absolute top-3 left-3 px-3 py-1 bg-black/70 border border-neon/30 text-neon rounded-full font-mono text-[11px]">
+                    {curso.level}
+                  </span>
+                </div>
+                <div className="flex flex-col flex-1 p-6">
+                  <div className="flex flex-wrap gap-x-4 gap-y-1 mb-3 text-xs font-mono text-neon">
+                    {curso.date && <span className="flex items-center gap-1"><Calendar size={13}/> {curso.date}</span>}
+                    {curso.duration && <span className="flex items-center gap-1"><Clock size={13}/> {curso.duration}</span>}
                   </div>
-                </motion.div>
-             ))}
+                  <h3 className="font-display font-bold text-xl text-white leading-snug mb-3 group-hover:text-neon transition-colors">
+                    {curso.title}
+                  </h3>
+                  <p className="text-gray-400 font-display text-sm leading-relaxed">
+                    {curso.description}
+                  </p>
+                </div>
+              </motion.article>
+            ))}
           </div>
         </div>
       </section>

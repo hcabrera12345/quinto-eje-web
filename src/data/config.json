@@ -172,7 +172,7 @@
       "level": "Avanzado",
       "date": "Próximamente",
       "description": "Aplicar herramientas de IA generativa para ganar productividad. ChatGPT, Copilot, Gemini, Claude, Grok y otras; prompt engineering y automatización de procesos.",
-      "image": "https://imgur.com/WhUo6dm.jpg",
+      "image": "/img/temas/herramientas-ia-720.webp",
       "url": ""
     },
     {
@@ -192,7 +192,7 @@
       "level": "Intermedio",
       "date": "Próximamente",
       "description": "Dominar análisis de datos, automatización y dashboards en Excel. Funciones, tablas dinámicas, Power Query, macros VBA aplicando IA.",
-      "image": "https://imgur.com/iWqobS3.jpg",
+      "image": "/img/temas/excel-720.webp",
       "url": ""
     },
     {
@@ -202,7 +202,7 @@
       "level": "Avanzado",
       "date": "Próximamente",
       "description": "Crear reportes interactivos que transformen datos en decisiones. Modelado DAX, visualizaciones, publicación cloud, storytelling.",
-      "image": "https://imgur.com/0gCK1Zc.jpg",
+      "image": "/img/temas/powerbi-720.webp",
       "url": ""
     }
   ]

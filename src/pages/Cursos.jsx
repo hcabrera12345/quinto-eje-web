@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, GraduationCap, MessageSquare, X, ChevronLeft, ChevronRight, Video, Building2, Camera, ArrowRight } from 'lucide-react';
 import PaginaBase, { WHATSAPP_URL } from '../components/PaginaBase.jsx';
-import { cursosProximos, cursosRealizados, fotos } from '../data/portafolio.js';
+import { cursosProximos, cursosRealizados, fotos, PORTADAS } from '../data/portafolio.js';
 
 const MENSAJE = 'Buen día. Quiero información sobre los cursos de Quinto Eje Ingeniería.';
 const fotoPorId = Object.fromEntries(fotos.map((f) => [f.id, f]));
@@ -28,16 +28,29 @@ const FILTROS = [
   { id: 'empresa', texto: 'Empresas', ok: (a) => a.tipo === 'empresa' },
 ];
 
-// Portada de la tarjeta: la primera foto del curso o, si no tiene, un panel con el ícono de su tipo
-const Portada = ({ a, alto = 'h-44' }) => {
-  const foto = a.fotos?.[0] && fotoPorId[a.fotos[0]];
+// Portada de la tarjeta: la primera foto propia del curso; si no tiene, su imagen de referencia;
+// y si tampoco, un panel con el ícono de su tipo.
+const imagenDe = (a) => {
+  const propia = a.fotos?.[0] && fotoPorId[a.fotos[0]];
+  if (propia) return { src: propia.src, mini: propia.mini, alt: propia.alt, credito: '' };
+  const ref = a.portada && PORTADAS[a.portada];
+  if (ref) return { ...ref, alt: a.titulo };
+  return null;
+};
+
+const Portada = ({ a, alto = 'aspect-[16/10]', grande = false }) => {
+  const img = imagenDe(a);
   const Icono = TIPOS[a.tipo].icono;
-  if (foto) {
-    return <div className={`relative ${alto} overflow-hidden`}><img src={foto.mini} alt={foto.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" /></div>;
+  if (img) {
+    return (
+      <div className={`relative ${alto} overflow-hidden bg-midnight`}>
+        <img src={grande ? img.src : img.mini} alt={img.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+        <div className="absolute inset-0 bg-gradient-to-t from-obsidian/80 via-transparent to-transparent"></div>
+      </div>
+    );
   }
   return (
     <div className={`relative ${alto} overflow-hidden bg-gradient-to-br from-cyan-500/25 via-midnight to-obsidian flex items-center justify-center`}>
-      <img src="/Quinto_Eje_logo_ALTA_CALIDAD.png" alt="" className="absolute -right-8 -bottom-10 w-56 opacity-10" />
       <Icono className="w-14 h-14 text-neon drop-shadow-[0_0_15px_rgba(0,242,254,0.6)]" />
     </div>
   );
@@ -85,7 +98,7 @@ const Detalle = ({ a, onCerrar, onFoto }) => {
     <div className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center sm:p-6" onClick={onCerrar} role="dialog" aria-modal="true" aria-label={a.titulo}>
       <div className="relative w-full sm:max-w-3xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl border border-neon/30 bg-obsidian shadow-[0_0_60px_rgba(0,242,254,0.15)]" onClick={(e) => e.stopPropagation()}>
         <button className="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/60 text-white hover:text-neon flex items-center justify-center" onClick={onCerrar} aria-label="Cerrar"><X size={22} /></button>
-        <Portada a={a} alto="h-56 sm:h-72" />
+        <Portada a={a} alto="aspect-[16/9]" grande />
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
             <span className={`px-3 py-1 rounded-full font-mono text-xs ${a.proximo ? 'bg-neon text-obsidian font-bold' : 'bg-neon/10 border border-neon/30 text-neon'}`}>{a.proximo ? 'Inscripciones abiertas' : TIPOS[a.tipo].texto}</span>
@@ -97,6 +110,7 @@ const Detalle = ({ a, onCerrar, onFoto }) => {
             {a.lugar && <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-neon" /> {a.lugar}</span>}
           </div>
           {a.descripcion && <p className="text-gray-300 font-display leading-relaxed mb-6">{a.descripcion}</p>}
+          {imagenDe(a)?.credito && <p className="-mt-4 mb-6 text-xs text-gray-500 font-mono">Imagen: {imagenDe(a).credito}</p>}
           {lista.length > 0 && (
             <>
               <p className="flex items-center gap-2 text-neon font-mono text-xs tracking-[0.2em] uppercase mb-3"><Camera className="w-4 h-4" /> Fotos</p>

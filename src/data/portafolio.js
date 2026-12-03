@@ -7,12 +7,14 @@
 export const cursosProximos = [
   {
     titulo: 'IA Aplicada al Adulto Mayor · Niveles 1 y 2',
+    portada: 'aula-ciftt',
     fecha: 'Sábado 5 de diciembre de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
   },
   {
     titulo: 'IA para Jóvenes de 12 a 15 años',
+    portada: 'jovenes-proximo',
     fecha: 'Sábado 12 de diciembre de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
@@ -22,6 +24,7 @@ export const cursosProximos = [
 export const cursosRealizados = [
   {
     titulo: 'IA para Jóvenes de 12 a 15 años',
+    portada: 'jovenes-grupo',
     fecha: '13 y 14 de noviembre de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
@@ -38,6 +41,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Webinar «Auditar la IA en Bolivia»',
+    portada: 'auditar-ia',
     fecha: '30 de septiembre de 2026',
     lugar: 'Virtual',
     modalidad: 'Webinar',
@@ -46,6 +50,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Webinar «Docente 5.0: Aplicación de IA para el aula inteligente»',
+    portada: 'docente',
     fecha: '22 de agosto de 2026',
     lugar: 'Virtual (Zoom)',
     modalidad: 'Webinar',
@@ -54,6 +59,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Webinar «La revolución de la IA en la educación»',
+    portada: 'educacion',
     fecha: '30 de julio de 2026',
     lugar: 'Facebook Live',
     modalidad: 'Webinar',
@@ -62,6 +68,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Webinar «Inteligencia artificial: el caso Bolivia»',
+    portada: 'bolivia-lapaz',
     fecha: '23 de julio de 2026',
     lugar: 'Virtual (Zoom)',
     modalidad: 'Webinar',
@@ -70,6 +77,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'IA Aplicada al Adulto Mayor · 1.ª versión',
+    portada: 'adulto-mayor',
     fecha: '18 de julio de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Primera edición',
@@ -78,6 +86,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Webinar «IA en Bolivia: impactos»',
+    portada: 'bolivia-ciudad',
     fecha: 'Marzo de 2026',
     lugar: 'Virtual',
     modalidad: 'Webinar',
@@ -87,6 +96,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'Python para análisis de datos · CBHE',
+    portada: 'python',
     fecha: '',
     lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
     modalidad: 'In company',
@@ -95,6 +105,7 @@ export const cursosRealizados = [
   },
   {
     titulo: 'IA para mandos medios · CBHE',
+    portada: 'energia',
     fecha: '',
     lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
     modalidad: 'In company',
@@ -102,6 +113,27 @@ export const cursosRealizados = [
     fotos: [],
   },
 ];
+
+// ── Portadas de tarjetas sin fotos propias ────────────────────────────────
+// Imágenes de referencia de Unsplash (licencia libre de Unsplash), recortadas 16:10 y en WebP.
+// Cuando un curso tenga fotos propias, se usan esas en lugar de la portada.
+const U = (n, autor) => ({ src: `/img/temas/${n}.webp`, mini: `/img/temas/${n}-720.webp`, credito: `Foto de ${autor} en Unsplash` });
+export const PORTADAS = {
+  'aula-ciftt': { src: '/img/cursos/adulto-mayor-certificados.webp', mini: '/img/cursos/adulto-mayor-certificados-800.webp', credito: 'Entrega de certificados del curso de octubre, CIFTT – UAGRM' },
+  'jovenes-proximo': U('jovenes-proximo', 'Compare Fibre'),
+  'jovenes-grupo': U('jovenes-grupo', 'Evan Marvell'),
+  'adulto-mayor': U('adulto-mayor', 'Vitaly Gariev'),
+  'auditar-ia': U('auditar-ia', 'Aideal Hwa'),
+  docente: U('docente', 'Quilia'),
+  educacion: U('educacion', 'RUT MIIT'),
+  'bolivia-lapaz': U('bolivia-lapaz', 'Rodrigo Gonzalez'),
+  'bolivia-ciudad': U('bolivia-ciudad', 'Milly Fernández Varela'),
+  python: U('python', 'Chris Ried'),
+  energia: U('energia', 'ThisisEngineering'),
+  'herramientas-ia': U('herramientas-ia', 'Jo Lin'),
+  excel: U('excel', 'Gorilla ROI'),
+  powerbi: U('powerbi', 'Luke Chesser'),
+};
 
 // ── Fotos ─────────────────────────────────────────────────────────────────
 // Cada foto tiene dos tamaños: el original optimizado y una versión de 800 px para las miniaturas.
