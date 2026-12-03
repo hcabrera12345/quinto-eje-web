@@ -5,7 +5,7 @@ import PaginaBase from '../components/PaginaBase.jsx';
 import { articulos, formatearFecha } from '../data/portafolio.js';
 
 const Articulos = () => (
-  <PaginaBase actual="/articulos/" mensajeWhatsApp="Buen día. Leí uno de sus artículos y quiero conversar con Quinto Eje Ingeniería.">
+  <PaginaBase activo="asesoramiento">
     <section className="pt-32 sm:pt-40 pb-12 sm:pb-16">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>

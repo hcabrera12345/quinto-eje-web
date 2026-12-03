@@ -82,6 +82,7 @@ export const cursosRealizados = [
     lugar: 'Virtual',
     modalidad: 'Webinar',
     descripcion: 'Webinar gratuito sobre los impactos de la inteligencia artificial en Bolivia, con 366 personas inscritas.',
+    inscritos: 366,
     fotos: [],
   },
   {

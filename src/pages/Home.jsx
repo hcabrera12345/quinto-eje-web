@@ -5,6 +5,7 @@ import { Calendar, Mail, Phone, MapPin, Send, X, Menu, ChevronRight, Code, Cpu, 
 import emailjs from '@emailjs/browser';
 import configData from '../data/config.json';
 import { articulos, fotos, formatearFecha } from '../data/portafolio.js';
+import MenuPrincipal from '../components/MenuPrincipal.jsx';
 
 const QuintoEjeInnovative = () => {
   const [activeSection, setActiveSection] = useState('inicio');
@@ -31,6 +32,17 @@ const QuintoEjeInnovative = () => {
   const toggleProject = (projectId) => {
     setExpandedProject(expandedProject === projectId ? null : projectId);
   };
+
+  // Al llegar desde otra página con /#seccion, bajar a esa sección cuando ya está dibujada
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    const t = setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) { el.scrollIntoView({ behavior: 'smooth' }); setActiveSection(id); }
+    }, 300);
+    return () => clearTimeout(t);
+  }, []);
 
   // Mouse tracking
   useEffect(() => {
@@ -367,44 +379,8 @@ const QuintoEjeInnovative = () => {
       {/* Particle Canvas */}
       <canvas ref={canvasRef} className="fixed top-0 left-0 w-full h-full pointer-events-none z-0 opacity-40" />
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 glassmorphism-strong border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 py-8 flex justify-between items-center">
-            <div className="flex items-center space-x-4 cursor-pointer group" onClick={() => scrollToSection('inicio')}>
-              <img src="/Quinto_Eje_logo_ALTA_CALIDAD.png" alt="Quinto Eje Logo" className="w-32 md:w-48 h-auto object-contain group-hover:scale-110 transition-transform duration-500 drop-shadow-[0_0_15px_rgba(0,242,254,0.6)]" />
-            </div>
-
-            <div className="hidden md:flex space-x-10 font-display">
-              {['inicio', 'servicios', 'proyectos', 'capacitaciones', 'asesoramiento', 'contacto'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item)}
-                  className={`capitalize text-base md:text-lg font-bold transition-all hover:text-neon relative group ${activeSection === item ? 'text-neon drop-shadow-[0_0_8px_rgba(0,242,254,0.8)]' : 'text-gray-300'}`}
-                >
-                  {item}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-neon to-blue-600 group-hover:w-full transition-all duration-300"></span>
-                </button>
-              ))}
-            </div>
-
-            <button className="md:hidden text-gray-300" onClick={() => setMenuOpen(!menuOpen)}>
-              {menuOpen ? <X size={28} /> : <Menu size={28} />}
-            </button>
-        </div>
-        {menuOpen && (
-            <div className="md:hidden bg-obsidian/95 backdrop-blur-xl border-t border-white/10 px-6 py-4 space-y-3">
-              {['inicio', 'servicios', 'proyectos', 'capacitaciones', 'asesoramiento', 'contacto'].map((item) => (
-                <button
-                  key={item}
-                  onClick={() => scrollToSection(item)}
-                  className="block w-full text-left py-3 capitalize font-display text-gray-300 hover:text-neon border-b border-white/5"
-                >
-                  {item}
-                </button>
-              ))}
-            </div>
-        )}
-      </nav>
+      {/* Menú principal (compartido con las páginas internas) */}
+      <MenuPrincipal enInicio activo={activeSection} onSeccion={scrollToSection} logoClick={() => scrollToSection('inicio')} />
 
       {/* Hero Section */}
       <section id="inicio" className="relative min-h-screen flex items-center justify-center pt-20 z-10">
