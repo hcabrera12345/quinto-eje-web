@@ -161,6 +161,17 @@ export const fotos = [
 // resumen: la entrada del propio artículo, tal como la publicó el medio.
 export const articulos = [
   {
+    titulo: 'Nos hackearon sin inteligencia artificial',
+    fecha: '2026-12-06',
+    tema: 'Ciberseguridad',
+    resumen: 'La inteligencia artificial no fue la culpable esta vez; sin embargo, la próxima ola de ataques sí llegará con IA, y será más rápida, más barata y más difícil de detectar. Todavía estamos a tiempo de cerrar las puertas.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/12/06/80261-nos-hackearon-sin-inteligencia-artificial' },
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/12/nos-hackearon-sin-inteligencia-artificial/' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/nos-hackearon-sin-inteligencia-artificial/' },
+    ],
+  },
+  {
     titulo: 'La universidad de 2030 ya debería estar abriendo sus puertas',
     fecha: '2026-11-28',
     tema: 'Educación',
