@@ -45,7 +45,7 @@ export const cursosRealizados = [
   {
     titulo: 'Webinar «Vibe Coding: crea software con IA aunque no sepas programar»',
     portada: 'vibe-coding',
-    fecha: 'Octubre de 2026',
+    fecha: '28 de octubre de 2026',
     lugar: 'Virtual',
     modalidad: 'Webinar',
     descripcion: 'Qué es el vibe coding, con qué herramientas se trabaja, una aplicación construida en vivo con IA y cómo verificar lo que la IA construye.',
