@@ -105,6 +105,15 @@ export const cursosRealizados = [
     fotos: ['adulto-mayor-clase'],
   },
   {
+    titulo: 'Python para análisis de datos · CBHE',
+    portada: 'python',
+    fecha: 'Marzo y abril de 2026',
+    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
+    modalidad: 'In company',
+    descripcion: 'Python para analistas de datos del sector de hidrocarburos y energía: procesar, analizar y visualizar datos operativos reales.',
+    fotos: [],
+  },
+  {
     titulo: 'Webinar «IA en Bolivia: impactos»',
     portada: 'bolivia-ciudad',
     fecha: '4 de marzo de 2026',
@@ -112,15 +121,6 @@ export const cursosRealizados = [
     modalidad: 'Webinar',
     descripcion: 'Webinar gratuito sobre los impactos de la inteligencia artificial en Bolivia, con 366 personas inscritas.',
     inscritos: 366,
-    fotos: [],
-  },
-  {
-    titulo: 'Python para análisis de datos · CBHE',
-    portada: 'python',
-    fecha: '',
-    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
-    modalidad: 'In company',
-    descripcion: 'Python para analistas de datos del sector de hidrocarburos y energía: procesar, analizar y visualizar datos operativos reales.',
     fotos: [],
   },
   {
