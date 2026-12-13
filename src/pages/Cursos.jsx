@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, GraduationCap, MessageSquare, X, ChevronLeft, ChevronRight, Video, Building2, Camera, ArrowRight } from 'lucide-react';
 import PaginaBase, { WHATSAPP_URL } from '../components/PaginaBase.jsx';
@@ -19,6 +20,10 @@ const actividades = [
   ...cursosProximos.map((c) => ({ ...c, proximo: true, tipo: 'curso', fotos: c.fotos || [] })),
   ...cursosRealizados.map((c) => ({ ...c, proximo: false, tipo: tipoDe(c) })),
 ];
+
+// Los próximos con `abierto: false` están anunciados pero todavía no reciben inscripciones
+const etiquetaDe = (a) => (a.proximo ? (a.abierto === false ? 'Próximamente' : 'Inscripciones abiertas') : TIPOS[a.tipo].texto);
+const hayAbiertos = cursosProximos.some((c) => c.abierto !== false);
 
 const FILTROS = [
   { id: 'todos', texto: 'Todos', ok: () => true },
@@ -101,7 +106,7 @@ const Detalle = ({ a, onCerrar, onFoto }) => {
         <Portada a={a} alto="aspect-[16/9]" grande />
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-center gap-2 mb-3">
-            <span className={`px-3 py-1 rounded-full font-mono text-xs ${a.proximo ? 'bg-neon text-obsidian font-bold' : 'bg-neon/10 border border-neon/30 text-neon'}`}>{a.proximo ? 'Inscripciones abiertas' : TIPOS[a.tipo].texto}</span>
+            <span className={`px-3 py-1 rounded-full font-mono text-xs ${a.proximo ? 'bg-neon text-obsidian font-bold' : 'bg-neon/10 border border-neon/30 text-neon'}`}>{etiquetaDe(a)}</span>
             {a.modalidad && a.modalidad !== 'Webinar' && <span className="px-3 py-1 rounded-full font-mono text-xs border border-white/15 text-gray-300">{a.modalidad}</span>}
           </div>
           <h3 className="font-display font-black text-2xl sm:text-3xl text-white leading-tight mb-4">{a.titulo}</h3>
@@ -124,9 +129,9 @@ const Detalle = ({ a, onCerrar, onFoto }) => {
             </>
           )}
           {a.proximo && (
-            <a href={WHATSAPP_URL(`Buen día. Quiero inscribirme en el curso «${a.titulo}».`)} target="_blank" rel="noopener noreferrer"
+            <a href={WHATSAPP_URL(a.abierto === false ? `Buen día. Avísenme cuando tenga fecha el curso «${a.titulo}».` : `Buen día. Quiero inscribirme en el curso «${a.titulo}».`)} target="_blank" rel="noopener noreferrer"
               className="mt-2 inline-flex items-center gap-2 px-6 py-3 bg-neon hover:bg-cyan-400 text-obsidian font-display font-bold rounded-xl transition-all">
-              <MessageSquare className="w-5 h-5" /> Inscribirme por WhatsApp
+              <MessageSquare className="w-5 h-5" /> {a.abierto === false ? 'Avísenme por WhatsApp' : 'Inscribirme por WhatsApp'}
             </a>
           )}
         </div>
@@ -162,7 +167,7 @@ const Cursos = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <a href={WHATSAPP_URL(MENSAJE)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 px-6 py-4 bg-neon hover:bg-cyan-400 text-obsidian font-display font-bold rounded-xl transition-all shadow-[0_0_20px_rgba(0,242,254,0.4)]">
-                <MessageSquare className="w-5 h-5" /> Inscribirme
+                <MessageSquare className="w-5 h-5" /> {hayAbiertos ? 'Inscribirme' : 'Pedir información'}
               </a>
               <button onClick={() => { setFiltro('proximos'); document.getElementById('actividades')?.scrollIntoView({ behavior: 'smooth' }); }}
                 className="inline-flex items-center justify-center gap-2 px-6 py-4 border border-neon/50 hover:bg-neon/10 text-platinum font-display font-bold rounded-xl transition-all">
@@ -190,7 +195,7 @@ const Cursos = () => {
           {[
             { n: realizadas, t: 'cursos y webinars realizados en 2026' },
             ...(maxInscritos ? [{ n: maxInscritos, t: 'inscritos en el webinar «IA en Bolivia: impactos»' }] : []),
-            { n: cursosProximos.length, t: 'próximos cursos con inscripciones abiertas' },
+            ...(cursosProximos.length ? [{ n: cursosProximos.length, t: `${cursosProximos.length === 1 ? 'próximo curso' : 'próximos cursos'}${hayAbiertos ? ' con inscripciones abiertas' : ' en preparación'}` }] : []),
           ].map((c) => (
             <div key={c.t} className="glassmorphism rounded-2xl px-5 py-4 flex items-center gap-4">
               <span className="font-display font-black text-4xl text-neon drop-shadow-[0_0_12px_rgba(0,242,254,0.5)]">{c.n}</span>
@@ -220,11 +225,11 @@ const Cursos = () => {
             {visibles.map((a, idx) => (
               <motion.button key={a.titulo + a.fecha} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(idx, 8) * 0.04 }}
                 onClick={() => setDetalle(a)}
-                className={`group text-left flex flex-col justify-start items-stretch rounded-3xl overflow-hidden border transition-all hover:-translate-y-1${a.proximo ? 'border-neon/60 shadow-[0_0_30px_rgba(0,242,254,0.15)]' : 'border-white/10 hover:border-neon/40'} bg-white/[0.03]`}>
+                className={`group text-left flex flex-col justify-start items-stretch rounded-3xl overflow-hidden border transition-all hover:-translate-y-1 ${a.proximo ? 'border-neon/60 shadow-[0_0_30px_rgba(0,242,254,0.15)]' : 'border-white/10 hover:border-neon/40'} bg-white/[0.03]`}>
                 <div className="relative">
                   <Portada a={a} />
                   <span className={`absolute top-3 left-3 px-3 py-1 rounded-full font-mono text-[11px] ${a.proximo ? 'bg-neon text-obsidian font-bold' : 'bg-black/70 text-neon border border-neon/30'}`}>
-                    {a.proximo ? 'Inscripciones abiertas' : TIPOS[a.tipo].texto}
+                    {etiquetaDe(a)}
                   </span>
                   {a.fotos?.length > 0 && (
                     <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-black/70 text-white text-xs font-display flex items-center gap-1"><Camera className="w-3.5 h-3.5" /> {a.fotos.length}</span>
@@ -241,10 +246,16 @@ const Cursos = () => {
         </div>
       </section>
 
-      {detalle && <Detalle a={detalle} onCerrar={() => setDetalle(null)} onFoto={(lista, indice) => setVisor({ lista, indice })} />}
-      {visor && (
-        <Visor lista={visor.lista} indice={visor.indice} onCerrar={() => setVisor(null)}
-          onCambiar={(paso) => setVisor((v) => ({ ...v, indice: (v.indice + paso + v.lista.length) % v.lista.length }))} />
+      {/* En <body>: dentro de <main> el menú fijo quedaría por encima y taparía el botón de cerrar */}
+      {createPortal(
+        <>
+          {detalle && <Detalle a={detalle} onCerrar={() => setDetalle(null)} onFoto={(lista, indice) => setVisor({ lista, indice })} />}
+          {visor && (
+            <Visor lista={visor.lista} indice={visor.indice} onCerrar={() => setVisor(null)}
+              onCambiar={(paso) => setVisor((v) => ({ ...v, indice: (v.indice + paso + v.lista.length) % v.lista.length }))} />
+          )}
+        </>,
+        document.body,
       )}
     </PaginaBase>
   );

@@ -7,6 +7,9 @@ import configData from '../data/config.json';
 import { articulos, fotos, formatearFecha } from '../data/portafolio.js';
 import MenuPrincipal from '../components/MenuPrincipal.jsx';
 
+// Franja «En las aulas»: es muy apaisada, por eso usa una foto cuyo encuadre lo permite
+const fotoAulas = fotos.find((f) => f.id === 'adulto-mayor-certificados') || fotos[0];
+
 const QuintoEjeInnovative = () => {
   const [activeSection, setActiveSection] = useState('inicio');
   const [menuOpen, setMenuOpen] = useState(false);
@@ -722,9 +725,9 @@ const QuintoEjeInnovative = () => {
               </motion.a>
             ))}
           </div>
-          {fotos[0] && (
+          {fotoAulas && (
             <a href="/cursos/" className="mt-4 relative block overflow-hidden rounded-3xl border border-white/10 group aspect-[16/7] sm:aspect-[16/5]">
-              <img src={fotos[0].mini} alt={fotos[0].alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
+              <img src={fotoAulas.src} alt={fotoAulas.alt} loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-90 group-hover:scale-105 transition-all duration-700" />
               <div className="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/60 to-transparent"></div>
               <div className="absolute inset-0 p-6 sm:p-10 flex flex-col justify-center">
                 <span className="text-neon font-mono text-xs sm:text-sm tracking-[0.25em] uppercase mb-2">En las aulas</span>

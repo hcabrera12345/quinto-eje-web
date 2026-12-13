@@ -4,40 +4,43 @@
 
 // ── Cursos ────────────────────────────────────────────────────────────────
 // fecha: texto libre para mostrar ('' si no se publica). fotos: claves de la lista `fotos`.
+// abierto: true = inscripciones abiertas; false = anunciado, todavía sin fecha ni inscripción (lista de espera).
 export const cursosProximos = [
   {
-    titulo: 'IA Aplicada al Adulto Mayor · Niveles 1 y 2',
-    portada: 'aula-ciftt',
-    fecha: 'Sábado 5 de diciembre de 2026',
+    titulo: 'IA Aplicada al Adulto Mayor · Nivel 1',
+    portada: 'adulto-mayor',
+    fecha: 'Febrero de 2027, día por confirmar',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
-  },
-  {
-    titulo: 'IA para Jóvenes de 12 a 15 años',
-    portada: 'jovenes-proximo',
-    fecha: 'Sábado 12 de diciembre de 2026',
-    lugar: 'CIFTT – UAGRM, Santa Cruz',
-    modalidad: 'Presencial',
+    descripcion: 'Inteligencia artificial en el celular para la vida diaria, desde cero. Escríbanos y le avisamos cuando se confirme la fecha.',
+    abierto: false,
   },
 ];
 
 export const cursosRealizados = [
   {
-    titulo: 'IA para Jóvenes de 12 a 15 años',
-    portada: 'jovenes-grupo',
-    fecha: '13 y 14 de noviembre de 2026',
+    titulo: 'IA Aplicada al Adulto Mayor · Nivel 2',
+    fecha: '12 de diciembre de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
-    descripcion: 'Cómo funciona realmente la inteligencia artificial, cómo usarla para estudiar y para crear, y cómo darse cuenta cuando la respuesta está equivocada. 6 horas, certificado del CIFTT – UAGRM.',
-    fotos: [],
+    descripcion: 'La continuación del Nivel 1: crear un asistente personalizado, documentos, listas y videos con inteligencia artificial, todo desde el celular. Jornada de 4 horas con certificado del CIFTT – UAGRM.',
+    fotos: ['adulto-mayor-n2'],
+  },
+  {
+    titulo: 'IA Aplicada al Adulto Mayor · 3.ª versión',
+    fecha: '5 de diciembre de 2026',
+    lugar: 'CIFTT – UAGRM, Santa Cruz',
+    modalidad: 'Presencial',
+    descripcion: 'Nivel 1: inteligencia artificial en el celular para la vida diaria, con acompañamiento uno a uno. Jornada de 4 horas con certificado del CIFTT – UAGRM.',
+    fotos: ['adulto-mayor-v3'],
   },
   {
     titulo: 'IA Aplicada al Adulto Mayor · 2.ª versión',
-    fecha: '31 de octubre de 2026',
+    fecha: '7 de noviembre de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Presencial',
     descripcion: 'Inteligencia artificial en el celular para la vida diaria, con acompañamiento uno a uno. Jornada de 4 horas con certificado del CIFTT – UAGRM.',
-    fotos: ['adulto-mayor-clase', 'adulto-mayor-certificados'],
+    fotos: ['adulto-mayor-certificados'],
   },
   {
     titulo: 'Webinar «Auditar la IA en Bolivia»',
@@ -77,12 +80,11 @@ export const cursosRealizados = [
   },
   {
     titulo: 'IA Aplicada al Adulto Mayor · 1.ª versión',
-    portada: 'adulto-mayor',
     fecha: '18 de julio de 2026',
     lugar: 'CIFTT – UAGRM, Santa Cruz',
     modalidad: 'Primera edición',
-    descripcion: 'Primera edición del curso de inteligencia artificial para adultos mayores, que dio origen a la segunda versión de octubre y a los Niveles 1 y 2.',
-    fotos: [],
+    descripcion: 'Primera edición del curso de inteligencia artificial para adultos mayores, que dio origen a las versiones siguientes y al Nivel 2.',
+    fotos: ['adulto-mayor-clase'],
   },
   {
     titulo: 'Webinar «IA en Bolivia: impactos»',
@@ -119,7 +121,6 @@ export const cursosRealizados = [
 // Cuando un curso tenga fotos propias, se usan esas en lugar de la portada.
 const U = (n, autor) => ({ src: `/img/temas/${n}.webp`, mini: `/img/temas/${n}-720.webp`, credito: `Foto de ${autor} en Unsplash` });
 export const PORTADAS = {
-  'aula-ciftt': { src: '/img/cursos/adulto-mayor-certificados.webp', mini: '/img/cursos/adulto-mayor-certificados-800.webp', credito: 'Entrega de certificados del curso de octubre, CIFTT – UAGRM' },
   'jovenes-proximo': U('jovenes-proximo', 'Compare Fibre'),
   'jovenes-grupo': U('jovenes-grupo', 'Evan Marvell'),
   'adulto-mayor': U('adulto-mayor', 'Vitaly Gariev'),
@@ -138,6 +139,22 @@ export const PORTADAS = {
 // ── Fotos ─────────────────────────────────────────────────────────────────
 // Cada foto tiene dos tamaños: el original optimizado y una versión de 800 px para las miniaturas.
 export const fotos = [
+  {
+    id: 'adulto-mayor-n2',
+    src: '/img/cursos/adulto-mayor-n2.webp',
+    mini: '/img/cursos/adulto-mayor-n2-800.webp',
+    alt: 'Participantes del curso IA Aplicada al Adulto Mayor, Nivel 2, 12 de diciembre de 2026',
+    curso: 'IA Aplicada al Adulto Mayor, Nivel 2',
+    ancho: 1225, alto: 800,
+  },
+  {
+    id: 'adulto-mayor-v3',
+    src: '/img/cursos/adulto-mayor-v3.webp',
+    mini: '/img/cursos/adulto-mayor-v3-800.webp',
+    alt: 'Participantes del curso IA Aplicada al Adulto Mayor con sus certificados, 5 de diciembre de 2026',
+    curso: 'IA Aplicada al Adulto Mayor',
+    ancho: 1600, alto: 811,
+  },
   {
     id: 'adulto-mayor-certificados',
     src: '/img/cursos/adulto-mayor-certificados.webp',
@@ -160,6 +177,18 @@ export const fotos = [
 // Un artículo por tema; `medios` lista dónde salió (algunos con otro título).
 // resumen: la entrada del propio artículo, tal como la publicó el medio.
 export const articulos = [
+  {
+    titulo: 'Usar la IA más rápido no hace mejores tesis',
+    fecha: '2026-12-12',
+    tema: 'Educación',
+    resumen: 'La inteligencia artificial puede hacernos más rápidos en lo que ya hacemos bien, pero no podrá sustituir los datos que necesitamos ni el pensamiento que no enseñamos.',
+    medios: [
+      { nombre: 'Visión 360', url: 'https://www.vision360.bo/noticias/2026/12/12/81451-usar-la-ia-mas-rapido-no-hace-mejores-tesis' },
+      { nombre: 'eju.tv', url: 'https://eju.tv/2026/12/usar-la-ia-mas-rapido-no-hace-mejores-tesis/' },
+      { nombre: 'Asuntos Centrales', url: 'https://asuntoscentrales.com/usar-la-ia-mas-rapido-no-hace-mejores-tesis/' },
+      { nombre: 'Nueva Presencia', url: 'https://nuevapresencia.com/usar-la-ia-mas-rapido-no-hace-mejores-tesis/' },
+    ],
+  },
   {
     titulo: 'Nos hackearon sin inteligencia artificial',
     fecha: '2026-12-06',
