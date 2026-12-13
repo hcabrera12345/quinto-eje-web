@@ -107,7 +107,7 @@ export const cursosRealizados = [
   {
     titulo: 'Webinar «IA en Bolivia: impactos»',
     portada: 'bolivia-ciudad',
-    fecha: 'Marzo de 2026',
+    fecha: '4 de marzo de 2026',
     lugar: 'Virtual',
     modalidad: 'Webinar',
     descripcion: 'Webinar gratuito sobre los impactos de la inteligencia artificial en Bolivia, con 366 personas inscritas.',
