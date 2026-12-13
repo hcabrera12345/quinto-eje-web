@@ -61,6 +61,15 @@ export const cursosRealizados = [
     fotos: [],
   },
   {
+    titulo: 'IA para mandos medios · CBHE',
+    portada: 'energia',
+    fecha: '4 de agosto al 1 de septiembre de 2026',
+    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
+    modalidad: 'In company',
+    descripcion: 'Inteligencia artificial aplicada a la gestión y la toma de decisiones de los mandos medios del sector.',
+    fotos: [],
+  },
+  {
     titulo: 'Webinar «Docente 5.0: Aplicación de IA para el aula inteligente»',
     portada: 'docente',
     fecha: '22 de agosto de 2026',
@@ -121,15 +130,6 @@ export const cursosRealizados = [
     modalidad: 'Webinar',
     descripcion: 'Webinar gratuito sobre los impactos de la inteligencia artificial en Bolivia, con 366 personas inscritas.',
     inscritos: 366,
-    fotos: [],
-  },
-  {
-    titulo: 'IA para mandos medios · CBHE',
-    portada: 'energia',
-    fecha: '',
-    lugar: 'Cámara Boliviana de Hidrocarburos y Energía',
-    modalidad: 'In company',
-    descripcion: 'Inteligencia artificial aplicada a la gestión y la toma de decisiones de los mandos medios del sector.',
     fotos: [],
   },
 ];
